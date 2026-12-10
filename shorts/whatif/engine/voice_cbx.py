@@ -3,7 +3,7 @@
     <venv>/python voice_cbx.py <episode_dir>
 
 Needs: pip install chatterbox-tts faster-whisper (model weights from huggingface.co, cached after the first run).
-script.json: {"tts": "chatterbox", "lang": "de", "ex": 0.6, "cfg": 0.4, "ref": "optional/voice_prompt.wav", "tries": 3,
+script.json: {"tts": "chatterbox", "lang": "de", "ex": 0.6, "cfg": 0.4, "ref": "optional/voice_prompt.wav", "tries": 5,
               "lines": [[cue, text, pause, {ex, cfg, pre, gain, speed}?], ...]}
   ex   = emotion exaggeration (0.25 calm .. 1.0 very lively), cfg = pacing/guidance (lower = faster, more dramatic)
   pre  = seconds of silence before a line, gain = dB boost for punchlines, speed = time-stretch factor (1.1 = 10 % faster)
@@ -48,31 +48,52 @@ def asr():
     return _asr
 
 
-def synth(text, o):
-    """cached per (text, options) so re-runs only synthesize changed lines"""
-    key = hashlib.md5(json.dumps([text, o, LANG, EX, CFG, REF]).encode()).hexdigest()[:16]
+def take(text, o):
+    """one sentence: up to N takes, scored by the speech recogniser; returns (audio@24k, marks, quality)"""
+    key = hashlib.md5(json.dumps([text, o, LANG, EX, CFG, REF, 2]).encode()).hexdigest()[:16]
     path = f"{OUT}/cbx_cache/{key}.wav"
     if not os.path.exists(path):
         m = tts(); kw = dict(language_id=LANG, exaggeration=o.get("ex", EX), cfg_weight=o.get("cfg", CFG))
         if REF: kw["audio_prompt_path"] = REF
-        # sampling is random: try up to N takes, keep the one the speech recogniser understands best
+        ref_words = [norm(x) for x in text.split()]
         best, best_q = None, -1
-        for k in range(S.get("tries", 3)):
+        for k in range(S.get("tries", 5)):
             torch.manual_seed(1000 + k)
             w = m.generate(text, **kw).squeeze(0).numpy()
             sf.write(f"{path}.try.wav", w, m.sr)
-            heard = " ".join(x[2] for x in words_of(f"{path}.try.wav"))
-            q = difflib.SequenceMatcher(None, [norm(x) for x in text.split()], [norm(x) for x in heard.split()]).ratio()
-            print(f"    take {k + 1}: {q:.2f}  [{heard}]", flush=True)
-            if q > best_q: best, best_q = w, q
-            if q >= 0.97: break
+            mk = words_of(f"{path}.try.wav")
+            heard = [norm(x[2]) for x in mk]
+            q = difflib.SequenceMatcher(None, ref_words, heard).ratio()
+            # cut anything after the last script word (the model sometimes babbles on)
+            last = max([i for i, h in enumerate(heard) if h and ref_words and h[:4] == ref_words[-1][:4]] or [len(heard) - 1])
+            end = mk[last][1] + 0.12 if mk else len(w) / m.sr
+            qq = difflib.SequenceMatcher(None, ref_words, heard[:last + 1]).ratio()
+            print(f"    take {k + 1}: {qq:.2f} (raw {q:.2f})  [{' '.join(x[2] for x in mk)}]", flush=True)
+            if qq > best_q: best, best_q, best_end = w, qq, end
+            if qq >= 0.95: break
         os.remove(f"{path}.try.wav")
+        best = best[:int(best_end * m.sr)]
         sf.write(f"{path}.raw.wav", best, m.sr)
         sp = o.get("speed", S.get("speed", 1.0))
         flt = f"atempo={sp}," if abs(sp - 1) > 1e-3 else ""
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{path}.raw.wav", "-af", f"{flt}aresample={SR_OUT}", "-ac", "1", path], check=True)
         os.remove(f"{path}.raw.wav")
     a, _ = sf.read(path, dtype="float32"); return a, path
+
+
+def synth(text, o):
+    """split a line into sentences, synthesize each, join with short gaps; returns audio + ASR marks on the joined audio"""
+    parts = [p for p in re.split(r"(?<=[.!?:])\s+", text) if p.strip()]
+    gap = np.zeros(int(0.14 * SR_OUT), np.float32); chunks, marks, t0 = [], [], 0.0
+    for i, p in enumerate(parts):
+        a, path = take(p, o)
+        idx = np.where(np.abs(a) > 0.006)[0]
+        if len(idx): a = a[max(0, idx[0] - 240):min(len(a), idx[-1] + 1600)]
+        tmp = f"{path}.trim.wav"; sf.write(tmp, a, SR_OUT)
+        marks += [(s + t0, e + t0, w) for s, e, w in words_of(tmp)]; os.remove(tmp)
+        chunks.append(a); t0 += len(a) / SR_OUT
+        if i < len(parts) - 1: chunks.append(gap); t0 += len(gap) / SR_OUT
+    return np.concatenate(chunks), marks
 
 
 def words_of(path):
@@ -108,11 +129,7 @@ track, t, timeline = [np.zeros(int(LEAD_IN * SR_OUT), np.float32)], LEAD_IN, []
 for row in S["lines"]:
     cue, text, pause = row[:3]; o = row[3] if len(row) > 3 else {}
     spoken, disp = parse(text)
-    audio, path = synth(spoken, o)
-    idx = np.where(np.abs(audio) > 0.006)[0]
-    a, b = max(0, idx[0] - 240), min(len(audio), idx[-1] + 1600); cut = a / SR_OUT
-    marks = words_of(path)
-    audio = audio[a:b]
+    audio, marks = synth(spoken, o); cut = 0.0
     if o.get("pre"): track.append(np.zeros(int(o["pre"] * SR_OUT), np.float32)); t += o["pre"]
     if o.get("gain"): audio = np.tanh(audio * 10 ** (o["gain"] / 20) / 0.7) * 0.7
     dur = len(audio) / SR_OUT

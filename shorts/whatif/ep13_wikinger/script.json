@@ -4,7 +4,7 @@
  "ref": "voices/quix_ref_fenrir.wav",
  "ex": 0.6,
  "cfg": 0.5,
- "tries": 3,
+ "tries": 5,
  "music": false,
  "lines": [
   ["hook", "Wikinger hatten keine Hörner auf ihren Helmen. Nie.", 0.3, {"ex": 0.8, "gain": 2}],
