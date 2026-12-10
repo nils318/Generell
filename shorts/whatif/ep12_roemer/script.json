@@ -1,8 +1,10 @@
 {
- "tts": "edge",
- "voice": "fr-FR-RemyMultilingualNeural",
- "lang": "de-DE",
- "rate": "+10%",
+ "tts": "chatterbox",
+ "lang": "de",
+ "ref": "voices/quix_ref_fenrir.wav",
+ "ex": 0.6,
+ "cfg": 0.5,
+ "tries": 3,
  "music": false,
  "lines": [
   [
@@ -10,22 +12,24 @@
    "Die alten Römer haben ihre Kleidung mit Urin gewaschen.",
    0.2,
    {
-    "pitch": "+2Hz",
-    "volume": "+25%",
-    "gain": 2
+    "gain": 2,
+    "ex": 0.8
    }
   ],
   [
    "hook2",
    "Und der Kaiser hat darauf sogar Steuern kassiert.",
-   0.4
+   0.4,
+   {
+    "ex": 0.7
+   }
   ],
   [
    "intro",
    "Ich bin Quix. Heute bin ich Historiker. Und ein kleines bisschen Römer.",
    0.3,
    {
-    "pitch": "+4Hz"
+    "ex": 0.7
    }
   ],
   [
@@ -37,9 +41,7 @@
    "collect",
    "Den Urin sammelte man in Töpfen am Straßenrand. Jeder durfte etwas spenden.",
    0.2,
-   {
-    "pitch": "+2Hz"
-   }
+   {}
   ],
   [
    "roast1",
@@ -47,10 +49,8 @@
    0.6,
    {
     "pre": 0.4,
-    "pitch": "-4Hz",
-    "rate": "-4%",
-    "volume": "+20%",
-    "gain": 2
+    "gain": 2,
+    "ex": 0.8
    }
   ],
   [
@@ -62,9 +62,7 @@
    "coin",
    "Da hielt ihm der Kaiser eine Goldmünze unter die Nase und fragte, ob sie stinkt.",
    0.2,
-   {
-    "pitch": "+2Hz"
-   }
+   {}
   ],
   [
    "geld",
@@ -72,17 +70,14 @@
    0.4,
    {
     "pre": 0.2,
-    "rate": "-6%",
-    "volume": "+15%"
+    "ex": 0.8
    }
   ],
   [
    "glad",
    "Und die Gladiatoren? Keine Fleischberge. Man nannte sie Gerstenfresser, denn sie aßen vor allem Bohnen und Getreide.",
    0.2,
-   {
-    "pitch": "+2Hz"
-   }
+   {}
   ],
   [
    "ash",
@@ -95,19 +90,15 @@
    0.6,
    {
     "pre": 0.4,
-    "pitch": "-4Hz",
-    "rate": "-6%",
-    "volume": "+20%",
-    "gain": 2
+    "gain": 2,
+    "ex": 0.8
    }
   ],
   [
    "concrete",
    "Und römischer Beton repariert sich selbst. Kleine Kalkbrocken füllen Risse wieder auf, sobald Wasser eindringt.",
    0.2,
-   {
-    "pitch": "+2Hz"
-   }
+   {}
   ],
   [
    "pantheon",
@@ -120,10 +111,8 @@
    0.6,
    {
     "pre": 0.4,
-    "pitch": "-4Hz",
-    "rate": "-4%",
-    "volume": "+20%",
-    "gain": 2
+    "gain": 2,
+    "ex": 0.8
    }
   ],
   [
@@ -137,10 +126,8 @@
    0.6,
    {
     "pre": 0.4,
-    "pitch": "-4Hz",
-    "rate": "-4%",
-    "volume": "+20%",
-    "gain": 2
+    "gain": 2,
+    "ex": 0.8
    }
   ],
   [
@@ -148,8 +135,7 @@
    "Also... welches Volk soll ich mir als Nächstes vornehmen?",
    1.2,
    {
-    "pitch": "+4Hz",
-    "volume": "+15%"
+    "ex": 0.7
    }
   ]
  ]

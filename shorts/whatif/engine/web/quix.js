@@ -475,6 +475,33 @@ function laurel(ctx) {
   ctx.restore();
 }
 
+
+function vikingHelmet(ctx, horns) {
+  ctx.save(); ctx.lineJoin = 'round'; ctx.strokeStyle = Q.ink; ctx.lineWidth = 8;
+  if (horns) for (const sd of [-1, 1]) {
+    ctx.fillStyle = '#F3E6C8'; ctx.beginPath(); ctx.moveTo(118 * sd, -420); ctx.quadraticCurveTo(220 * sd, -440, 230 * sd, -560); ctx.quadraticCurveTo(175 * sd, -470, 100 * sd, -455); ctx.closePath(); ctx.fill(); ctx.stroke();
+  }
+  const g = ctx.createLinearGradient(-130, -500, 130, -370); g.addColorStop(0, '#D9DEE8'); g.addColorStop(1, '#7C8597');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-132, -378); ctx.bezierCurveTo(-136, -470, -70, -505, 0, -506); ctx.bezierCurveTo(70, -505, 136, -470, 132, -378); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#8A6A3A'; ctx.beginPath(); ctx.moveTo(-136, -392); ctx.lineTo(136, -392); ctx.lineTo(134, -370); ctx.lineTo(-134, -370); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#9AA3B8'; ctx.beginPath(); ctx.roundRect(-14, -506, 28, 140, 8); ctx.fill(); ctx.stroke();      // crest band
+  ctx.beginPath(); ctx.roundRect(-11, -372, 22, 62, 8); ctx.fill(); ctx.stroke();                                  // nose guard
+  ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.beginPath(); ctx.ellipse(-60, -462, 20, 30, 0.4, 0, 7); ctx.fill();
+  ctx.restore();
+}
+function vikingBeard(ctx) {
+  ctx.save(); ctx.lineJoin = 'round'; ctx.strokeStyle = Q.ink; ctx.lineWidth = 7; ctx.fillStyle = '#E07A2E';
+  ctx.beginPath(); ctx.moveTo(-70, -225); ctx.quadraticCurveTo(-80, -150, -40, -120); ctx.lineTo(-24, -96); ctx.lineTo(-8, -122); ctx.lineTo(8, -122); ctx.lineTo(24, -96); ctx.lineTo(40, -120); ctx.quadraticCurveTo(80, -150, 70, -225); ctx.quadraticCurveTo(0, -190, -70, -225); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = '#B85A18'; ctx.lineWidth = 4; for (const x of [-36, 0, 36]) { ctx.beginPath(); ctx.moveTo(x, -195); ctx.lineTo(x * 0.8, -140); ctx.stroke(); }
+  ctx.restore();
+}
+function furCollar(ctx) {
+  ctx.save(); ctx.strokeStyle = Q.ink; ctx.lineWidth = 6;
+  for (let i = 0; i < 11; i++) { const a = Math.PI * (0.08 + i * 0.084), x = Math.cos(a) * -150, y = -200 + Math.sin(a) * 40;
+    ctx.fillStyle = i % 2 ? '#7A5A3A' : '#9A7650'; ctx.beginPath(); ctx.ellipse(x, y, 34, 26, 0, 0, 7); ctx.fill(); ctx.stroke(); }
+  ctx.restore();
+}
+
 function heldItem(ctx, kind, x, y, t) {
   ctx.save(); ctx.translate(x, y); ctx.lineJoin = 'round'; ctx.strokeStyle = Q.ink; ctx.lineWidth = 8;
   if (kind === 'jug') {     // clay beer jug
@@ -495,6 +522,12 @@ function heldItem(ctx, kind, x, y, t) {
     ctx.fillStyle = '#F2D24A'; ctx.beginPath(); ctx.ellipse(0, -62, 30, 11, 0, 0, 7); ctx.fill(); ctx.stroke();
     ctx.strokeStyle = 'rgba(160,200,60,0.8)'; ctx.lineWidth = 5;
     for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(-18 + i * 18, -80); ctx.bezierCurveTo(-30 + i * 18, -110 - 6 * Math.sin(t * 5 + i), -6 + i * 18, -130, -18 + i * 18, -160); ctx.stroke(); }
+  } else if (kind === 'comb') {
+    ctx.rotate(-0.4); ctx.fillStyle = '#E8D3A2'; ctx.beginPath(); ctx.roundRect(-70, -40, 140, 34, 10); ctx.fill(); ctx.stroke();
+    for (let i = 0; i < 12; i++) { ctx.beginPath(); ctx.roundRect(-64 + i * 11, -8, 6, 42, 3); ctx.fill(); ctx.stroke(); }
+  } else if (kind === 'axe') {
+    ctx.rotate(-0.5); ctx.fillStyle = '#8A5A2B'; ctx.beginPath(); ctx.roundRect(-7, -200, 14, 220, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#C9D0DC'; ctx.beginPath(); ctx.moveTo(6, -190); ctx.quadraticCurveTo(80, -210, 90, -140); ctx.quadraticCurveTo(60, -150, 6, -140); ctx.closePath(); ctx.fill(); ctx.stroke();
   } else if (kind === 'pointer') {
     ctx.rotate(-0.9); ctx.fillStyle = '#8A5A2B'; ctx.beginPath(); ctx.roundRect(-8, -230, 16, 240, 8); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#FFD43B'; ctx.beginPath(); ctx.arc(0, -232, 14, 0, 7); ctx.fill(); ctx.stroke();
@@ -559,11 +592,13 @@ function drawQuix(ctx, o) {
   if (o.outfit === 'historian') pithHelmet(ctx);
   if (o.outfit === 'pharaoh') { nemesFront(ctx); pharaohCollar(ctx); }
   else if (o.outfit === 'roman' || o.outfit === 'emperor') { toga(ctx, o.outfit === 'emperor'); laurel(ctx); }
+  else if (o.outfit === 'viking') { furCollar(ctx); vikingHelmet(ctx, o.horns); }
   else drawScarf(ctx, t);
   drawEye(ctx, -58, -305, -1, o, E);
   drawEye(ctx, 58, -305, 1, o, E);
   drawMouth(ctx, o, E);
   if (o.outfit === 'pharaoh') pharaohBeard(ctx);
+  if (o.outfit === 'viking') vikingBeard(ctx);
   if (o.outfit === 'historian' || o.glasses) glasses(ctx);
   if (o.tears) drawTears(ctx, t, o.tears);
   if (o.sweat) sweatDrop(ctx, 150, -330, o.sweat);
