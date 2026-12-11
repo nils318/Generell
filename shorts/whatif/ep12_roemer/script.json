@@ -39,9 +39,11 @@
   ],
   [
    "collect",
-   "Den Urin sammelte man in Töpfen am Straßenrand. Jeder durfte etwas spenden.",
+   "Gesammelt wurde der Urin in Töpfen am Straßenrand. Jeder durfte etwas spenden.",
    0.2,
-   {}
+   {
+    "tries": 10
+   }
   ],
   [
    "roast1",
@@ -55,8 +57,11 @@
   ],
   [
    "tax",
-   "Kaiser Vespasian ließ dafür eine Steuer zahlen. Sein Sohn Titus fand das widerlich.",
-   0.2
+   "Kaiser Vespasian verlangte dafür Steuern. Sein Sohn Titus fand das widerlich.",
+   0.2,
+   {
+    "tries": 10
+   }
   ],
   [
    "coin",
@@ -117,8 +122,11 @@
   ],
   [
    "food",
-   "Und Imbissbuden gab es auch. In Pompeji fand man eine Theke mit Resten von Ente und Schnecken in den Töpfen.",
-   0.2
+   "Und Imbisse gab es damals auch. In Pompeji fand man eine Theke mit Resten von Ente und Schnecken in den Töpfen.",
+   0.2,
+   {
+    "tries": 10
+   }
   ],
   [
    "roast4",

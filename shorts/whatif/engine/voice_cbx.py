@@ -57,7 +57,7 @@ def take(text, o):
         if REF: kw["audio_prompt_path"] = REF
         ref_words = [norm(x) for x in text.split()]
         best, best_q = None, -1
-        for k in range(S.get("tries", 5)):
+        for k in range(o.get("tries", S.get("tries", 5))):
             torch.manual_seed(1000 + k)
             w = m.generate(text, **kw).squeeze(0).numpy()
             sf.write(f"{path}.try.wav", w, m.sr)

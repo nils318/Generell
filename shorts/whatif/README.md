@@ -13,7 +13,8 @@
 | #9 | What if keyboards had no bumps? (F/J, **erste 3D-Folge**) | `ep09_keyboard/WhatIf_09_Keyboard_Bumps.mp4` (65 s) |
 | #10 DE | Was wäre ohne die Huckel? (deutsche Fassung, 2D-Quix in 3D) | `ep10_tastatur_de/WasWaere_10_Tastatur_Huckel_DE.mp4` (76 s) |
 | Geschichte DE | Keine Sklaven?! Wie die Pyramiden gebaut wurden (Quix als Pharao/Historiker) | `ep11_pyramiden/Quix_Pyramiden_DE.mp4` (88 s) |
-| Geschichte DE | Wäsche mit Urin?! Die Römer (Quix als Römer/Kaiser/Historiker) | `ep12_roemer/Quix_Roemer_DE.mp4` (89 s) |
+| Geschichte DE | Wäsche mit Urin?! Die Römer (Quix als Römer/Kaiser/Historiker) | `ep12_roemer/Quix_Roemer_DE.mp4` (neue Stimme) |
+| Geschichte DE | Keine Hörner?! Die Wikinger (Quix als Wikinger/Historiker) | `ep13_wikinger/Quix_Wikinger_DE.mp4` (neue Stimme) |
 
 Weitere recherchierte Themen mit Quellen: **`THEMEN.md`**.
 
@@ -24,7 +25,11 @@ Tempo 1,18, mindestens 60 Sekunden. Quix hat eigene Sprüche, die witzig sind un
 Stimme: `fr-FR-RemyMultilingualNeural` (spricht Deutsch, klingt natürlicher als `de-DE-ChristophNeural`). Braucht den Host `speech.platform.bing.com`.
 `"lang": "de-DE"` ersetzt das von edge_tts fest gesetzte `en-US`. Für deutsche Aussprache: keine englischen Wörter, Zahlen immer in ganzen deutschen Sätzen.
 Pointen ab Römer-Folge: tiefer statt höher (`pitch` −4 Hz, `rate` −4 %, `volume` +20 %, `pre` 0,4 s).
-**Kostüme (2D-Quix):** `outfit: 'pharaoh'` (Nemes, Bart, Kragen), `'historian'` (Tropenhelm, Brille), `'roman'`/`'emperor'` (Toga, Lorbeer), `item: 'jug' | 'pointer' | 'coin' | 'pot'`.
+**Neue Stimme ab Römer/Wikinger:** `engine/voice_cbx.py` mit Chatterbox Multilingual (Resemble AI, MIT-Lizenz, läuft lokal).
+Klangfarbe kommt aus der Referenz `engine/voices/quix_ref_fenrir.wav` (männlich). Jeder Satz wird bis zu 5-mal erzeugt (pro Zeile `tries`),
+von faster-whisper zurück transkribiert, und der Take mit der besten Übereinstimmung gewinnt. Nachgeplapper nach dem letzten Wort wird abgeschnitten.
+Pointen: `ex` 0,8 (mehr Ausdruck), `pre` 0,4 s, `gain` +2 dB. Aufruf: `<venv>/bin/python engine/voice_cbx.py <folge>`, danach `compose.sh`.
+**Kostüme (2D-Quix):** `outfit: 'pharaoh'` (Nemes, Bart, Kragen), `'historian'` (Tropenhelm, Brille), `'roman'`/`'emperor'` (Toga, Lorbeer), `'viking'` (Helm, Bart, Fell), `item: 'jug' | 'pointer' | 'coin' | 'pot' | 'comb' | 'axe'`.
 **3D ab #9:** `engine/web/q3d.js` (three.js r150, Toon-Look mit Konturen, 3D-Quix). Untertitel und Labels bleiben 2D darüber.
 
 Alle Folgen: 1080×1920, 30 fps, Englisch mit Karaoke-Untertiteln, −14 LUFS, **ohne Hintergrundmusik**
@@ -106,5 +111,11 @@ Team-Graffiti „Freunde des Cheops“, „Trunkenbolde des Mykerinos“ (Lehner
 ([Wikipedia: Pecunia non olet](https://en.wikipedia.org/wiki/Pecunia_non_olet)). Gladiatoren aus Ephesos aßen überwiegend Pflanzliches, erhöhtes Strontium passt zu Pflanzenasche-Trank (PLOS ONE 2014,
 [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC4198250)). Selbstheilender römischer Beton durch Kalkklasten (MIT 2023, [MIT News](https://news.mit.edu/2023/roman-concrete-durability-lime-casts-0106)),
 Pantheon-Kuppel 128 n. Chr. Thermopolium in Pompeji 2020 mit Resten von Ente, Ziege, Schwein, Fisch, Schnecken ([NPR](https://www.npr.org/2020/12/27/950645473/whats-on-the-menu-in-ancient-pompeii-duck-goat-snail-researchers-say)).
+**Wikinger** Hörnerhelme stammen aus Wagners „Ring des Nibelungen“ in Bayreuth 1876, Kostüme von Carl Emil Doepler. Einziger fast vollständiger Wikingerhelm: Gjermundbu-Helm, rund, ohne Hörner
+([Wikipedia: Horned helmet](https://en.wikipedia.org/wiki/Horned_helmet), [History.com](https://www.history.com/news/did-vikings-really-wear-horns-on-their-helmets)).
+Altnordisch laugardagr = „Waschtag“ (isländisch heute noch laugardagur), Kämme gehören zu den häufigsten Grabfunden ([World History Encyclopedia](https://www.worldhistory.org/article/1489/viking-hygiene/)).
+L'Anse aux Meadows: Holz genau auf 1021 datiert über den Sonnensturm von 993, der in allen Baumringen eine Kohlenstoff-14-Spitze hinterließ (Kuitems et al., Nature 2021,
+[PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC8550973/), [NPR](https://www.npr.org/2021/10/20/1047533212/vikings-north-america-1021)). Bluetooth nach Harald Blauzahn, Logo = Runen ᚼ (H) + ᛒ (B)
+([Wikipedia: Bluetooth](https://en.wikipedia.org/wiki/Bluetooth#Name_and_logo)).
 
 Schriften: Bungee & Lilita One (SIL Open Font License). 3D: three.js (MIT, `engine/web/vendor/THREE_LICENSE`). Musik und Soundeffekte sind komplett synthetisiert.

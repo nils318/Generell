@@ -7,21 +7,131 @@
  "tries": 5,
  "music": false,
  "lines": [
-  ["hook", "Wikinger hatten keine Hörner auf ihren Helmen. Nie.", 0.3, {"ex": 0.8, "gain": 2}],
-  ["hook2", "Die Hörner hat sich ein Kostümbildner für eine Oper ausgedacht. Im Jahr [1876|achtzehnhundertsechsundsiebzig].", 0.4, {"ex": 0.7}],
-  ["intro", "Ich bin Quix. Heute bin ich Historiker. Und ein kleines bisschen Wikinger.", 0.3, {"ex": 0.7}],
-  ["helmet", "Bis heute hat man nur einen einzigen fast vollständigen Wikingerhelm gefunden. Und der ist rund, ganz ohne Hörner.", 0.2],
-  ["roast1", "Hörner auf dem Kopf im Kampf? Da bleibt man doch an jedem Türrahmen hängen.", 0.6, {"pre": 0.4, "ex": 0.8, "gain": 2}],
-  ["bath", "Und Wikinger waren erstaunlich sauber. Der Samstag hieß bei ihnen Laugardagur. Das bedeutet: Waschtag.", 0.2],
-  ["combs", "Kämme gehören zu den häufigsten Funden in Wikingergräbern.", 0.2],
-  ["roast2", "Die Wikinger haben sich also öfter gekämmt als du am Wochenende.", 0.6, {"pre": 0.4, "ex": 0.8, "gain": 2}],
-  ["america", "Und jetzt der Hammer: Wikinger waren lange vor Kolumbus in Amerika.", 0.2, {"ex": 0.75}],
-  ["tree", "Holz aus einer Wikingersiedlung in Kanada wurde genau auf das Jahr [1021|tausendeinundzwanzig] datiert. Fast fünfhundert Jahre vor Kolumbus.", 0.2],
-  ["storm", "Möglich machte das ein Sonnensturm im Jahr [993|neunhundertdreiundneunzig]. Der hat in jedem Baum auf der Erde eine Spur hinterlassen.", 0.2],
-  ["roast3", "Kolumbus war also nicht der Erste. Er hatte nur die bessere Werbung.", 0.6, {"pre": 0.4, "ex": 0.8, "gain": 2}],
-  ["blue", "Und in deinem Handy steckt ein Wikinger: Bluetooth ist nach dem dänischen König Harald Blauzahn benannt.", 0.2],
-  ["logo", "Das Logo besteht aus seinen Anfangsbuchstaben, geschrieben in Runen.", 0.2],
-  ["roast4", "Jedes Mal, wenn du deine Kopfhörer verbindest, rufst du also einen Wikingerkönig.", 0.6, {"pre": 0.4, "ex": 0.8, "gain": 2}],
-  ["outro", "Also... welches Volk soll ich mir als Nächstes vornehmen?", 1.2, {"ex": 0.7}]
+  [
+   "hook",
+   "Wikinger hatten keine Hörner auf ihren Helmen. Nie.",
+   0.3,
+   {
+    "ex": 0.8,
+    "gain": 2
+   }
+  ],
+  [
+   "hook2",
+   "Die Hörner hat sich ein Kostümbildner für eine Oper ausgedacht. Im Jahr [1876|achtzehnhundertsechsundsiebzig].",
+   0.4,
+   {
+    "ex": 0.7
+   }
+  ],
+  [
+   "intro",
+   "Ich bin Quix. Heute bin ich Historiker. Und ein kleines bisschen Wikinger.",
+   0.3,
+   {
+    "ex": 0.7
+   }
+  ],
+  [
+   "helmet",
+   "Bis heute hat man nur einen einzigen fast vollständigen Wikingerhelm gefunden. Und der ist rund, ganz ohne Hörner.",
+   0.2
+  ],
+  [
+   "roast1",
+   "Hörner auf dem Kopf im Kampf? Da bleibt man doch an jedem Türrahmen hängen.",
+   0.6,
+   {
+    "pre": 0.4,
+    "ex": 0.8,
+    "gain": 2
+   }
+  ],
+  [
+   "bath",
+   "Und die Wikinger waren richtig sauber. Der Samstag hieß bei ihnen Laugardagur. Das bedeutet: Waschtag.",
+   0.2,
+   {
+    "tries": 10
+   }
+  ],
+  [
+   "combs",
+   "Kämme gehören zu den häufigsten Funden in Wikingergräbern.",
+   0.2
+  ],
+  [
+   "roast2",
+   "Die Wikinger haben sich also öfter gekämmt als du am Wochenende.",
+   0.6,
+   {
+    "pre": 0.4,
+    "ex": 0.8,
+    "gain": 2
+   }
+  ],
+  [
+   "america",
+   "Und jetzt der Hammer: Wikinger waren lange vor Kolumbus in Amerika.",
+   0.2,
+   {
+    "ex": 0.75
+   }
+  ],
+  [
+   "tree",
+   "Holz aus einer Wikingersiedlung in Kanada wurde genau datiert: auf das Jahr [1021|tausendeinundzwanzig]. Fast fünfhundert Jahre vor Kolumbus.",
+   0.2,
+   {
+    "tries": 10
+   }
+  ],
+  [
+   "storm",
+   "Möglich machte das ein Sonnensturm im Jahr [993|neunhundertdreiundneunzig]. Er hat in jedem Baum der Erde eine Spur hinterlassen.",
+   0.2,
+   {
+    "tries": 10
+   }
+  ],
+  [
+   "roast3",
+   "Kolumbus war also nicht der Erste. Er hatte nur die bessere Werbung.",
+   0.6,
+   {
+    "pre": 0.4,
+    "ex": 0.8,
+    "gain": 2,
+    "tries": 10
+   }
+  ],
+  [
+   "blue",
+   "Und in deinem Handy steckt ein Wikinger: Bluetooth ist nach dem dänischen König Harald Blauzahn benannt.",
+   0.2
+  ],
+  [
+   "logo",
+   "Das Logo besteht aus seinen Anfangsbuchstaben, geschrieben in Runen.",
+   0.2
+  ],
+  [
+   "roast4",
+   "Jedes Mal, wenn du deine Kopfhörer verbindest, rufst du also einen Wikingerkönig.",
+   0.6,
+   {
+    "pre": 0.4,
+    "ex": 0.8,
+    "gain": 2
+   }
+  ],
+  [
+   "outro",
+   "Also... welches Volk soll ich mir als Nächstes vornehmen?",
+   1.2,
+   {
+    "ex": 0.7
+   }
+  ]
  ]
 }
