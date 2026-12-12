@@ -1,0 +1,138 @@
+{
+ "tts": "chatterbox",
+ "lang": "de",
+ "ref": "voices/quix_ref_fenrir.wav",
+ "ex": 0.6,
+ "cfg": 0.5,
+ "tries": 5,
+ "music": false,
+ "lines": [
+  [
+   "hook",
+   "Diese Erfindung hätte Volvo ein Vermögen bringen können. Stattdessen haben sie sie einfach verschenkt.",
+   0.3,
+   {
+    "ex": 0.8,
+    "gain": 2
+   }
+  ],
+  [
+   "hook2",
+   "Und genau deshalb lebst du vielleicht noch.",
+   0.4,
+   {
+    "ex": 0.75
+   }
+  ],
+  [
+   "intro",
+   "Ich bin Quix. Heute bin ich Ingenieur. Und ein kleines bisschen Crashtest-Dummy.",
+   0.3,
+   {
+    "ex": 0.7
+   }
+  ],
+  [
+   "old",
+   "Früher gab es im Auto höchstens einen Beckengurt. Bei einem Unfall klappte der Oberkörper einfach nach vorne.",
+   0.2
+  ],
+  [
+   "bohlin",
+   "Neunzehnhundertachtundfünfzig holte Volvo den Ingenieur Nils Bohlin. Vorher hatte er Schleudersitze für Kampfjets gebaut.",
+   0.2,
+   {
+    "tries": 8
+   }
+  ],
+  [
+   "roast1",
+   "Ein Typ, der Piloten aus Flugzeugen schießt, sollte also Autos sicher machen. Klingt komisch, hat aber geklappt.",
+   0.6,
+   {
+    "pre": 0.4,
+    "ex": 0.8,
+    "gain": 2
+   }
+  ],
+  [
+   "belt",
+   "Seine Idee: ein Gurt über Schulter und Becken, mit drei Befestigungspunkten. Und mit einer Hand zu schließen.",
+   0.2
+  ],
+  [
+   "free",
+   "Und dann das Verrückte: Volvo gab das Patent frei. Jeder Hersteller durfte den Gurt kostenlos einbauen.",
+   0.2,
+   {
+    "ex": 0.75
+   }
+  ],
+  [
+   "lives",
+   "Volvo schätzt, dass er seitdem über eine Million Leben gerettet hat.",
+   0.2
+  ],
+  [
+   "roast2",
+   "Und du willst Geld, wenn dein kleiner Bruder einmal dein Ladekabel benutzt.",
+   0.6,
+   {
+    "pre": 0.4,
+    "ex": 0.8,
+    "gain": 2
+   }
+  ],
+  [
+   "crumple",
+   "Im selben Jahr kam noch etwas auf die Straße: die Knautschzone. Erfunden von Béla Barényi bei Mercedes.",
+   0.2,
+   {
+    "tries": 8
+   }
+  ],
+  [
+   "crash",
+   "Vorne und hinten darf das Auto zerknautschen. Das schluckt die Wucht. Nur die Kabine in der Mitte bleibt hart.",
+   0.2
+  ],
+  [
+   "roast3",
+   "Dein Auto opfert sich also für dich. Dein bester Freund teilt nicht mal seine letzte Pommes.",
+   0.6,
+   {
+    "pre": 0.4,
+    "ex": 0.8,
+    "gain": 2
+   }
+  ],
+  [
+   "dots",
+   "Und die schwarzen Punkte am Rand der Frontscheibe? Darunter klebt die Scheibe fest.",
+   0.2
+  ],
+  [
+   "dots2",
+   "Der schwarze Rand schützt den Kleber vor der Sonne. Und die Punkte sorgen dafür, dass sich das Glas gleichmäßig erwärmt.",
+   0.2
+  ],
+  [
+   "roast4",
+   "Diese kleinen Punkte arbeiten also härter als du bei jeder Gruppenarbeit.",
+   0.6,
+   {
+    "pre": 0.4,
+    "ex": 0.8,
+    "gain": 2
+   }
+  ],
+  [
+   "outro",
+   "Also... welches Detail am Auto soll ich als Nächstes erklären?",
+   1.2,
+   {
+    "ex": 0.7
+   }
+  ]
+ ]
+}

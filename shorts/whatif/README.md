@@ -15,6 +15,7 @@
 | Geschichte DE | Keine Sklaven?! Wie die Pyramiden gebaut wurden (Quix als Pharao/Historiker) | `ep11_pyramiden/Quix_Pyramiden_DE.mp4` (88 s) |
 | Geschichte DE | Wäsche mit Urin?! Die Römer (Quix als Römer/Kaiser/Historiker) | `ep12_roemer/Quix_Roemer_DE.mp4` (neue Stimme) |
 | Geschichte DE | Keine Hörner?! Die Wikinger (Quix als Wikinger/Historiker) | `ep13_wikinger/Quix_Wikinger_DE.mp4` (neue Stimme) |
+| Auto DE | Verschenkt?! Dreipunktgurt, Knautschzone, Frit-Punkte (3D-Crashtest mit VFX) | `ep14_gurt/Quix_Gurt_DE.mp4` |
 
 Weitere recherchierte Themen mit Quellen: **`THEMEN.md`**.
 
@@ -117,5 +118,9 @@ Altnordisch laugardagr = „Waschtag“ (isländisch heute noch laugardagur), K�
 L'Anse aux Meadows: Holz genau auf 1021 datiert über den Sonnensturm von 993, der in allen Baumringen eine Kohlenstoff-14-Spitze hinterließ (Kuitems et al., Nature 2021,
 [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC8550973/), [NPR](https://www.npr.org/2021/10/20/1047533212/vikings-north-america-1021)). Bluetooth nach Harald Blauzahn, Logo = Runen ᚼ (H) + ᛒ (B)
 ([Wikipedia: Bluetooth](https://en.wikipedia.org/wiki/Bluetooth#Name_and_logo)).
+**Gurt/Auto** Nils Bohlin kam 1958 zu Volvo (vorher Schleudersitze bei Saab), Dreipunktgurt 1959 im Amazon und PV 544, Volvo gab das Patent frei, laut Volvo über eine Million gerettete Leben (Herstellerschätzung)
+([Volvo Group](https://www.volvogroup.com/en/about-us/heritage/three-point-safety-belt.html), [DPMA](https://www.dpma.de/en/explore/milestones/inventions-that-made-history/three-point-safety-belt), [Lemelson-MIT](https://lemelson.mit.edu/resources/nils-bohlin)).
+Knautschzone: Béla Barényi, Patent 854 157 (angemeldet 1951), erste Serie im Mercedes W 111 von 1959 ([DPMA-Poster](https://www.dpma.de/docs/postergalerie/postergalerie2017_39_knautschzone.pdf), [Wikipedia](https://en.wikipedia.org/wiki/Crumple_zone)).
+Frit-Punkte: keramischer Rand schützt den Polyurethan-Kleber vor UV, Punkteverlauf mildert den Temperaturunterschied ([Hackaday](https://hackaday.com/2024/01/18/tech-in-plain-sight-windshield-frit), [Motor1](https://www.motor1.com/features/803150/why-car-windshields-have-black-dots/)).
 
 Schriften: Bungee & Lilita One (SIL Open Font License). 3D: three.js (MIT, `engine/web/vendor/THREE_LICENSE`). Musik und Soundeffekte sind komplett synthetisiert.

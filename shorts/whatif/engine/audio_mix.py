@@ -291,6 +291,26 @@ def put1(buf, sig, t0):
 BANK.update({"rimshot": s_rimshot, "scratch": s_scratch, "key": s_key, "typing": s_typing, "error": s_error})
 GAIN.update({"rimshot": 0.9, "typing": 0.7})
 
+# car / crash set (EP14+)
+def s_glass():   # shatter: bright burst + scattered tinkles
+    d = 1.4; out = np.zeros(int(d * SR)); x = tt(0.25)
+    put1(out, hp(noise(0.25), 3500) * np.exp(-x * 14) * 0.8, 0.0)
+    r = np.random.default_rng(7)
+    for k in range(38):
+        t0 = 0.02 + (r.random() ** 1.7) * 1.1; f = 2500 + 5500 * r.random(); y = tt(0.09)
+        put1(out, np.sin(2 * np.pi * f * y) * np.exp(-y * (40 + 30 * r.random())) * (0.25 + 0.3 * r.random()) * (1 - t0 / 1.3), t0)
+    return out * 0.8
+def s_crunch():  # metal crumple: low thump + grinding noise
+    d = 0.9; x = tt(d); thump = np.sin(2 * np.pi * (55 + 90 * np.exp(-x * 18)) * x) * np.exp(-x * 7)
+    grind = bp(noise(d), 300, 2500) * (0.6 + 0.4 * np.abs(np.sin(2 * np.pi * 31 * x))) * np.exp(-x * 4.5)
+    return (thump * 0.9 + grind * 0.7) * 0.9
+def s_click():   # seat-belt buckle
+    out = np.zeros(int(0.25 * SR)); x = tt(0.03)
+    for t0, f in [(0.0, 2600), (0.06, 3400)]: put1(out, (hp(noise(0.03), 2000) * 0.6 + np.sin(2 * np.pi * f * x) * 0.5) * np.exp(-x * 180), t0)
+    return out * 0.9
+BANK.update({"glass": s_glass, "crunch": s_crunch, "click": s_click})
+GAIN.update({"glass": 0.75, "crunch": 0.95})
+
 sfx = np.zeros(N)
 for c in CUES:
     s = BANK[c["n"]]() * GAIN.get(c["n"], 0.85) * c.get("g", 1)

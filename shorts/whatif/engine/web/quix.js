@@ -446,6 +446,41 @@ function glasses(ctx) {
   ctx.restore();
 }
 
+
+// ---- car episode: outfit 'engineer' (hard hat + safety vest) / 'dummy' (crash-test targets); o.belt = 3-point seat belt
+function target(ctx, x, y, r) {
+  ctx.save(); ctx.strokeStyle = Q.ink; ctx.lineWidth = 6;
+  ctx.fillStyle = '#FFD43B'; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+  ctx.fillStyle = '#1A1033'; for (const a of [0, Math.PI]) { ctx.beginPath(); ctx.moveTo(x, y); ctx.arc(x, y, r, a, a + Math.PI / 2); ctx.closePath(); ctx.fill(); }
+  ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.stroke(); ctx.restore();
+}
+function dummyMarks(ctx) { target(ctx, 0, -432, 30); target(ctx, -118, -170, 26); target(ctx, 118, -170, 26); }
+function hardHat(ctx) {
+  ctx.save(); ctx.lineJoin = 'round'; ctx.strokeStyle = Q.ink; ctx.lineWidth = 8;
+  ctx.fillStyle = '#F2B705'; ctx.beginPath(); ctx.ellipse(0, -390, 190, 28, 0, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#FFD43B'; ctx.beginPath(); ctx.moveTo(-140, -392); ctx.bezierCurveTo(-140, -480, -75, -512, 0, -512); ctx.bezierCurveTo(75, -512, 140, -480, 140, -392); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-26, -505); ctx.lineTo(-22, -400); ctx.moveTo(26, -505); ctx.lineTo(22, -400); ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.beginPath(); ctx.ellipse(-70, -470, 20, 28, 0.4, 0, 7); ctx.fill();
+  ctx.restore();
+}
+function vest(ctx) {
+  ctx.save(); ctx.clip(BODY); ctx.lineJoin = 'round'; ctx.strokeStyle = Q.ink; ctx.lineWidth = 8;
+  for (const sd of [-1, 1]) {
+    ctx.fillStyle = '#FF7A1A'; ctx.beginPath(); ctx.moveTo(150 * sd, -230); ctx.lineTo(48 * sd, -200); ctx.lineTo(40 * sd, -20); ctx.lineTo(170 * sd, -20); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#E8F0F4'; ctx.fillRect(sd > 0 ? 44 : -170, -110, 126, 22); ctx.strokeRect(sd > 0 ? 44 : -170, -110, 126, 22);
+  }
+  ctx.restore();
+}
+function seatBelt(ctx, k = 1) {   // k: 0..1 draws the strap in
+  ctx.save(); ctx.lineCap = 'round';
+  const pts = [[132, -300], [-125, -70]], lap = [[-140, -80], [140, -80]];
+  const seg = (a, b, u, w, c) => { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(lerp(a[0], b[0], u), lerp(a[1], b[1], u)); ctx.stroke(); };
+  const u1 = clamp(k * 2), u2 = clamp(k * 2 - 1);
+  for (const [w, c] of [[44, Q.ink], [30, '#3A3F4A']]) { seg(pts[0], pts[1], u1, w, c); if (u2 > 0) seg(lap[0], lap[1], u2, w, c); }
+  if (u1 >= 1) { ctx.fillStyle = '#C9D2DC'; ctx.strokeStyle = Q.ink; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(-150, -100, 50, 44, 8); ctx.fill(); ctx.stroke(); }
+  ctx.restore();
+}
+
 function romanBack(ctx) {   // toga drape behind the left shoulder
   ctx.save(); ctx.lineJoin = 'round'; ctx.strokeStyle = Q.ink; ctx.lineWidth = 8; ctx.fillStyle = '#F4EFE2';
   ctx.beginPath(); ctx.moveTo(-150, -250); ctx.quadraticCurveTo(-200, -150, -170, -40); ctx.lineTo(-120, -50); ctx.lineTo(-110, -230); ctx.closePath(); ctx.fill(); ctx.stroke();
@@ -590,9 +625,13 @@ function drawQuix(ctx, o) {
   if (o.wig) drawWig(ctx, false);
   if (o.hat === 'fedora') drawFedora(ctx);
   if (o.outfit === 'historian') pithHelmet(ctx);
+  if (o.outfit === 'dummy') dummyMarks(ctx);
+  if (o.outfit === 'engineer') { vest(ctx); hardHat(ctx); }
+  if (o.belt) seatBelt(ctx, o.belt);
   if (o.outfit === 'pharaoh') { nemesFront(ctx); pharaohCollar(ctx); }
   else if (o.outfit === 'roman' || o.outfit === 'emperor') { toga(ctx, o.outfit === 'emperor'); laurel(ctx); }
   else if (o.outfit === 'viking') { furCollar(ctx); vikingHelmet(ctx, o.horns); }
+  else if (o.outfit === 'engineer' || o.outfit === 'dummy') {}
   else drawScarf(ctx, t);
   drawEye(ctx, -58, -305, -1, o, E);
   drawEye(ctx, 58, -305, 1, o, E);

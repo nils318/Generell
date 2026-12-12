@@ -70,3 +70,19 @@ Gute Themen haben: (1) ein Teil, das jeder kennt, aber keiner beachtet, (2) eine
   Kindern. Nur sachlich und ohne Schockbilder umsetzen. *(noch nicht geprüft)*
 - **Magnet-Dichtung im Kühlschrank:** Früher hatten Kühlschränke Riegel, und Kinder wurden darin eingeschlossen. Starke
   Geschichte (US-Gesetz 1956), aber sehr düster. *(noch nicht geprüft)*
+
+## Neue Ideen (Dezember 2026), deutsch, mit der neuen Stimme
+Status: Kurz recherchiert = Kern stimmt nach gängigen Quellen, Details vor dem Skript nochmal prüfen.
+
+### Auto-Reihe (3D-Autos + VFX, wie EP14)
+- **Bertha Benz, 1888:** fährt heimlich mit dem Benz-Patent-Motorwagen von Mannheim nach Pforzheim (ca. 100 km), tankt Ligroin in einer Apotheke in Wiesloch („erste Tankstelle der Welt“), repariert unterwegs mit Hutnadel und Strumpfband. *(kurz recherchiert)*
+- **Der kleine Pfeil an der Tankanzeige:** zeigt, auf welcher Seite der Tankdeckel ist. *(kurz recherchiert)*
+- **Die Gummihärchen an neuen Reifen:** entstehen, weil beim Vulkanisieren Luft durch kleine Löcher in der Form entweicht. *(kurz recherchiert)*
+- **Die erste Ampel:** London 1868, mit Gas betrieben, explodierte und verletzte einen Polizisten. In Deutschland 1924 am Potsdamer Platz in Berlin. *(noch prüfen)*
+- **Scheibenwischer:** Mary Anderson, Patent 1903. Damals lachten die Autohersteller darüber. *(noch prüfen)*
+
+### Geschichte (Mythen-Reihe, wie die Wikinger-Hörner)
+- **Ritterrüstungen waren gar nicht so schwer:** ca. 20–25 kg, verteilt auf den ganzen Körper. Ritter konnten damit rennen und aufs Pferd steigen. *(kurz recherchiert)*
+- **Napoleon war nicht klein:** etwa 1,69 m, normal für seine Zeit. Der Mythos kommt von verschiedenen Zoll-Maßen und britischen Karikaturen. *(kurz recherchiert)*
+- **Ninjas in Schwarz kommen aus dem Theater:** Bühnenhelfer im Kabuki trugen Schwarz („unsichtbar“), echte Ninjas eher nicht. Gleiche Pointe wie die Hörnerhelme. *(noch prüfen)*
+- **Der Eiffelturm sollte abgerissen werden:** Genehmigung nur für 20 Jahre, gerettet als Funkantenne. *(noch prüfen)*
