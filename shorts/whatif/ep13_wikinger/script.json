@@ -1,9 +1,9 @@
 {
  "tts": "chatterbox",
  "lang": "de",
- "ref": "voices/quix_ref_fenrir.wav",
- "ex": 0.6,
- "cfg": 0.5,
+ "ref": "voices/quix_ref_de.wav",
+ "ex": 0.7,
+ "cfg": 0.3,
  "tries": 5,
  "music": false,
  "lines": [

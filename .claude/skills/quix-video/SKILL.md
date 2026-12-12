@@ -34,7 +34,7 @@ The engine lives in `shorts/whatif/engine` and every episode in `shorts/whatif/e
 
 **Stimme**
 - `engine/voice_cbx.py` (Chatterbox Multilingual, local) with best-of-N takes checked by whisper. The user found Edge voices boring and robotic.
-- The reference voice determines the **accent**. An English reference gives English-sounding German (whisper heard 82–99 % English). Use a German reference: see `Quix-Brain/Stimme.md` for the current choice.
+- The reference voice determines the **accent**. An English reference gives English-sounding German (whisper heard 82–99 % English). Always use the German reference `voices/quix_ref_de.wav` with `ex` 0.7 and `cfg` 0.3 (test: 99–100 % German). Details are in `Quix-Brain/Stimme.md`.
 - Punchlines are **lower, not higher**: `ex` 0.8, `pre` 0.4, `gain` +2. A higher pitch felt wrong to the user.
 - After generating, read the `[asr: …]` lines in `build/voice_cbx.log`. Rephrase badly recognised sentences or give them more `tries`.
 

@@ -4,7 +4,7 @@ Neueste oben. Format: Datum, Zitat, Ursache, Fix, Status (`→ Regel` = in den S
 
 ## 2026-12-12: „die Stimme ist gut aber es ist zu englisch“
 - **Ursache:** Chatterbox übernimmt den Akzent der Referenzstimme. Die war englisch (Kokoro am_fenrir). Whisper erkannte die deutschen Sätze zu 82–99 % als Englisch.
-- **Fix:** deutsche Referenzstimme, Test siehe [[Stimme]]. Römer/Wikinger neu vertonen.
+- **Fix:** deutsche Referenz `quix_ref_de.wav`, ex 0.7, cfg 0.3. Test: 99–100 % Deutsch statt 82–99 % Englisch. Römer, Wikinger und Auto neu vertont.
 - **Status:** → Regel
 
 ## 2026-12-11: „Mach eine viel bessere Stimme, die ist zu langweilig“
