@@ -30,3 +30,12 @@ Neueste oben. Format: Datum, Zitat, Ursache, Fix, Status (`→ Regel` = in den S
 ## 2026-11: „Witziger sprechen, Beleidigungen richtig betonen, 3D-Welt“
 - **Fix:** Pointe als eigene Zeile mit Pause davor, Rimshot und Plattenkratzer. Ab EP09 3D-Welt mit 2D-Quix.
 - **Status:** → Regel
+
+## 2026-12: „die Stimme ist gut aber es ist zu englisch“
+- **Ursache:** Die Referenzstimme war englisch (Kokoro Fenrir). Chatterbox übernimmt den Akzent der Referenz.
+- **Fix:** deutsche Referenz `voices/quix_ref_de.wav` (Edge Christoph), ex 0.7, cfg 0.3. Test: Whisper erkennt 99–100 % Deutsch statt 2 %.
+- **Status:** → Regel (im Skill)
+
+## 2026-12: „Du sprichst immer noch nicht Deutsch“
+- **Fix:** Antworten UND sichtbares Denken immer auf Deutsch.
+- **Status:** → Regel

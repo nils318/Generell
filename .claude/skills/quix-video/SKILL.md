@@ -9,6 +9,8 @@ Quix is a 2D comic host who explains surprising facts in a 3D toon world. The au
 The goal is viral, monetisable shorts: over 60 s for the TikTok Creator Rewards Program.
 The engine lives in `shorts/whatif/engine` and every episode in `shorts/whatif/epNN_name`. The memory is in the Obsidian vault `Quix-Brain/`.
 
+**Talk to Nils in German, and keep visible thinking in German too.**
+
 ## The learning loop (do this every time)
 
 1. **Before starting:** read `Quix-Brain/Feedback-Log.md` and `Quix-Brain/Erfolge.md`. Rules there that are newer than this file take precedence.
@@ -21,6 +23,7 @@ The engine lives in `shorts/whatif/engine` and every episode in `shorts/whatif/e
 ## Regeln (Stand: siehe Git-Log)
 
 **Thema & Skript**
+- Write every year and number in the spoken text as a word, using the display override `[1958|neunzehnhundertachtundfünfzig]`; digits otherwise come out English or garbled.
 - German, colloquial, addresses the viewer as "du". A history or car fact that is *wrong in everyone's head* (myth) works best.
 - **Hook in the first 2 s:** a provocative statement plus the strongest visual (crash, myth stamp). In the first 3 s, show a preview of the funniest moment.
 - 3–4 **roasts** per video, each on its own line: funny, mean but teaching, aimed at the viewer's everyday life (school, phone, little brother). Mild swearing is OK.
